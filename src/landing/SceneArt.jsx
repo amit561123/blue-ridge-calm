@@ -25,6 +25,7 @@ export default function SceneArt({ scene, id, className }) {
     return { d, path: ridgePath(base, amp, id * 1.3 + i * 2.1, W, H), col, top: base - amp * 1.6 };
   });
   const sun = s.sun;
+  if (s.type === 'trail') return <TrailArt scene={s} id={id} className={className} />;
   return (
     <svg className={`art ${className || ""}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={`${s.name}, inspired by ${s.place}`}>
       <defs>
@@ -62,6 +63,42 @@ export default function SceneArt({ scene, id, className }) {
           <line x1="0" y1={H * 0.875} x2={W} y2={H * 0.875} strokeWidth="2" />
         </g>
       )}
+    </svg>
+  );
+}
+
+/** A forest trail card: the path narrowing to the horizon between rows of trees. */
+function TrailArt({ scene: s, id, className }) {
+  const W = 320, H = 200, t = s.trail, rnd = seeded(id * 104729 + 7), hy = H * 0.46;
+  const trees = [];
+  for (let i = 0; i < 16; i++) {
+    const side = i % 2 ? 1 : -1, depth = 1 - i / 16, x = W / 2 + side * (24 + (1 - depth) * 150 + rnd() * 20), h = 30 + (1 - depth) * 150;
+    trees.push({ x, h, w: h * 0.42, conifer: rnd() < (t.mix ? t.mix[1] : 0.3), pal: t.canopy[i % t.canopy.length], depth });
+  }
+  return (
+    <svg className={`art ${className || ''}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={`${s.name}, inspired by ${s.place}`}>
+      <defs>
+        <linearGradient id={`tsky${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s.sky[0]} /><stop offset="1" stopColor={s.sky[2]} /></linearGradient>
+        <linearGradient id={`tgr${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.ground[0]} /><stop offset="1" stopColor={t.ground[1]} /></linearGradient>
+        <linearGradient id={`tpa${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.path[0]} /><stop offset="1" stopColor={t.path[1]} /></linearGradient>
+      </defs>
+      <rect width={W} height={H} fill={`url(#tsky${id})`} />
+      <rect y={hy} width={W} height={H - hy} fill={`url(#tgr${id})`} />
+      <path d={`M${W / 2 - 4} ${hy} L${W / 2 + 4} ${hy} L${W / 2 + 70} ${H} L${W / 2 - 70} ${H} Z`} fill={`url(#tpa${id})`} />
+      {trees.map((tr, i) => {
+        const base = hy + (H - hy) * (1 - tr.depth) * 0.9, op = 0.55 + 0.45 * (1 - tr.depth);
+        return (
+          <g key={i} opacity={op}>
+            <rect x={tr.x - tr.w * 0.05} y={base - tr.h * 0.45} width={tr.w * 0.1} height={tr.h * 0.45} fill={t.trunk[1]} />
+            {tr.conifer
+              ? <path d={`M${tr.x} ${base - tr.h} L${tr.x + tr.w / 2} ${base - tr.h * 0.25} L${tr.x - tr.w / 2} ${base - tr.h * 0.25} Z`} fill={t.conifer[0]} />
+              : <ellipse cx={tr.x} cy={base - tr.h * 0.68} rx={tr.w / 2} ry={tr.h * 0.33} fill={tr.pal[1]} />}
+            {s.snowCap && <ellipse cx={tr.x} cy={base - tr.h * (tr.conifer ? 0.8 : 0.9)} rx={tr.w * 0.25} ry={tr.h * 0.06} fill="#fff" opacity=".85" />}
+          </g>
+        );
+      })}
+      {s.snow && Array.from({ length: 30 }, (_, i) => <circle key={i} cx={rnd() * W} cy={rnd() * H} r={rnd() * 1.2 + 0.5} fill="#fff" opacity=".85" />)}
+      {s.leaves && Array.from({ length: 10 }, (_, i) => { const x = rnd() * W, y = rnd() * H; return <ellipse key={i} cx={x} cy={y} rx="3" ry="1.5" transform={`rotate(${Math.round(rnd() * 180)} ${x.toFixed(1)} ${y.toFixed(1)})`} fill={['#e8a23a', '#d9622b', '#b8402f', '#f0c14b'][i % 4]} />; })}
     </svg>
   );
 }

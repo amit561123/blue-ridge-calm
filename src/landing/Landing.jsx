@@ -74,8 +74,8 @@ function Views() {
   return (
     <section className="band views-band" id="views" aria-labelledby="views-title">
       <div className="wrap">
-        <h2 id="views-title">Twelve views across the seasons</h2>
-        <p className="sub">Each view is inspired by a real place along the Blue Ridge, and the birds you hear change with its season and time of day. Pick one to open it.</p>
+        <h2 id="views-title">Fifteen views across the seasons</h2>
+        <p className="sub">Look out over the ridges or walk a forest trail. Each view is inspired by a real place along the Blue Ridge, and the birds you hear change with its season and time of day. Pick one to open it.</p>
         <ul className="view-grid">
           {SCENES.map((s, i) => (
             <li key={s.name}>
@@ -84,7 +84,7 @@ function Views() {
                 <span className="view-meta">
                   <strong>{s.name}</strong>
                   <span>{s.place}</span>
-                  <span className="chip">{SEASON_WORD[s.season]} {TIME_WORD[s.time]}</span>
+                  <span className="chip">{s.type === 'trail' ? 'Trail walk · ' : ''}{SEASON_WORD[s.season]} {TIME_WORD[s.time]}</span>
                 </span>
               </a>
             </li>
@@ -184,7 +184,7 @@ function Embed() {
 function Closing() {
   return (
     <section className="band closing-band">
-      <SceneArt scene={SCENES[4]} id={99} className="closing-art" />
+      <SceneArt scene={SCENES.find((s) => s.name === 'Golden hour')} id={99} className="closing-art" />
       <div className="closing-copy">
         <h2>Take a minute on the Parkway</h2>
         <p>Best with headphones. Tap once to start the sound.</p>

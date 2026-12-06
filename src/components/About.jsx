@@ -16,9 +16,9 @@ export default function About({ open, onClose, credits = [] }) {
       <div ref={ref} className="about" role="dialog" aria-modal="true" aria-labelledby="about-title" tabIndex={-1}>
         <h2 id="about-title">About Blue Ridge Calm</h2>
         <p>
-          A quiet window onto the Blue Ridge Mountains for sleep, focus and rest. Twelve animated views follow the
+          A quiet window onto the Blue Ridge Mountains for sleep, focus and rest. Fifteen animated views follow the
           seasons and the time of day, from spring blossoms and summer haze to fall color, winter snow and moonlit
-          nights. Each view is inspired by a real place, from Grandfather Mountain to Mount Mitchell; they are
+          nights, including three slow walks along forest trails. Each view is inspired by a real place, from Grandfather Mountain to Mount Mitchell; they are
           paintings of a mood, not exact drawings of the spot.
         </p>
         <p>

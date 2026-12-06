@@ -2,6 +2,8 @@
 // drifting fog, slow camera drift, rain and birds overlays, scene crossfades and zoom.
 // React owns the UI; this module owns the pixels.
 
+import { buildTrail, drawTrail } from './trail.js';
+
 export const ZOOM_MIN = 0.65;
 export const ZOOM_MAX = 1.25;
 
@@ -12,12 +14,15 @@ export const SCENES = [
   {name:'Spring',place:'Craggy Gardens',grad:['#f2c9d8','#b8db8c','#5f9a56','#2a4d3f'],season:'spring',time:'day',sky:['#5f95c9','#9cc4e4','#d9ebf3'],sun:{x:.2,y:.15,c:'255,253,240',r:.3},far:'#a3bcd0',near:'#2b4733',fog:'235,245,250',n:7,clouds:{n:6,c:'255,255,255',shade:'196,210,224'}},
   {name:'Sea of clouds',place:'Waterrock Knob',season:'summer',time:'dawn',sky:['#5c6f9c','#d4a7a8','#f9d3a6'],sun:{x:.5,y:.42,c:'255,226,190',r:.26,disc:true},far:'#9a9db6',near:'#1d2536',fog:'255,240,232',n:7,fogMul:1.9,fogH:1.8,fogN:4},
   {name:'Summer',place:'Skyline Drive, Shenandoah',grad:['#9ccf6b','#4f9447','#256138','#143325'],season:'summer',time:'day',sky:['#3f7fc0','#7fb3df','#cfe6f2'],sun:{x:.5,y:.1,c:'255,255,245',r:.32},far:'#8fb0c8',near:'#1c3620',fog:'230,240,248',n:8,fogMul:.7,clouds:{n:8,c:'255,255,255',shade:'190,204,222'}},
+  {name:'Forest trail',type:'trail',place:'Mountains-to-Sea Trail',season:'summer',time:'day',sky:['#7fb0d8','#b8d6ea','#e3eef2'],sun:{x:.62,y:.1,c:'255,250,225',r:.3},far:'#9fb5c4',near:'#1d3a26',fog:'225,238,232',rays:true,trail:{ground:['#5f8a45','#2c4a25'],path:['#b8a07a','#7d6648'],canopy:[['#a6d070','#5f9a4a','#2a5a30'],['#8cc063','#4f8a40','#21502c'],['#b5d77d','#6aa452','#2f5e34']],conifer:['#3f6b45','#1f3d2a'],shrub:['#7fb05a','#4c7f3c','#2a4f2a'],trunk:['#6a5440','#3a2c20'],shade:'20,40,24',mix:[.7,.3,0]}},
   {name:'Golden hour',place:'Max Patch',season:'summer',time:'dusk',sky:['#6c5f92','#ee9a77','#ffd28c'],sun:{x:.3,y:.5,c:'255,204,128',r:.3,disc:true},far:'#c99da1',near:'#241e32',fog:'255,214,192',n:8},
   {name:'Fall',place:'Linn Cove Viaduct',leaves:60,grad:['#f6b24a','#e06a2c','#a83a34','#4a2433'],season:'fall',time:'day',sky:['#5a8fc4','#94bde0','#e3eef2'],sun:{x:.78,y:.18,c:'255,248,230',r:.3},far:'#a7b4c8',near:'#3a2a24',fog:'245,240,235',n:8,clouds:{n:5,c:'255,255,255',shade:'205,212,225'}},
+  {name:'Fall trail',type:'trail',place:'Appalachian Trail',season:'fall',time:'day',leaves:45,sky:['#6d9ccc','#a8c8e2','#f0e6d6'],sun:{x:.3,y:.16,c:'255,236,200',r:.32},far:'#b0a8b0',near:'#3a2a24',fog:'245,232,220',rays:true,trail:{ground:['#b07a42','#6a4226'],path:['#d0aa80','#8a6644'],canopy:[['#f6c14b','#e09a2c','#a86a20'],['#f08a3c','#c94a2a','#7e2a22'],['#f2b24a','#c8742c','#7a4422'],['#e8a23a','#a8562a','#5e2e20']],conifer:['#3f5f45','#22382c'],shrub:['#d9822b','#a84a2a','#5e2a20'],trunk:['#5a4636','#2e241c'],shade:'60,30,16',mix:[.8,.2,0]}},
   {name:'Overlook at sunset',place:'Graveyard Fields Overlook',leaves:26,season:'fall',time:'dusk',sky:['#4a4f86','#e0846a','#ffcf7d'],sun:{x:.62,y:.5,c:'255,190,110',r:.32,disc:true},far:'#c28a8e',near:'#1e1a2a',fog:'255,205,180',n:7,rays:true,fence:true},
   {name:'Blue hour',place:'Mount Pisgah',season:'summer',time:'dusk',sky:['#16223f','#3b5382','#93a8c8'],sun:{x:.52,y:.6,c:'196,212,255',r:.22},far:'#6c82a6',near:'#0d1525',fog:'186,202,230',n:7,stars:true},
   {name:'Moonlit night',place:'Black Balsam Knob',season:'summer',time:'night',sky:['#070d1c','#132242','#2c4166'],sun:{x:.72,y:.2,c:'215,225,255',r:.18,moon:true},far:'#3d4f72',near:'#060a14',fog:'150,170,210',n:7,stars:true},
   {name:'Winter snow',place:'Mount Mitchell',grad:['#ffffff','#d3dee9','#8499b1','#33455c'],gradAmt:.85,season:'winter',time:'day',sky:['#8fa3b8','#bfccd8','#e6ebef'],sun:{x:.35,y:.25,c:'255,255,250',r:.3},far:'#b9c6d3',near:'#425466',fog:'240,245,250',n:7,snowCap:true,snow:520},
+  {name:'Snowy trail',type:'trail',place:'Craggy Gardens Trail',season:'winter',time:'day',snowCap:true,snow:420,sky:['#93a7bb','#c3cfda','#e8edf1'],sun:{x:.4,y:.2,c:'255,255,250',r:.3},far:'#bcc8d4',near:'#3e4f61',fog:'238,243,248',trail:{ground:['#f3f6fa','#d3dde7'],path:['#e4ebf2','#b6c4d2'],canopy:[['#8a9a8a','#5a6a5c','#38463c']],conifer:['#46685a','#243b32'],shrub:['#6d7f74','#45574c','#2c3a32'],trunk:['#4a4440','#2a2624'],bare:true,mix:[0,.5,.5]}},
   {name:'Misty morning',place:'Doughton Park',season:'spring',time:'dawn',sky:['#8a9aa8','#b4c0c8','#dde3e4'],sun:{x:.4,y:.3,c:'250,250,245',r:.35},far:'#aab6c0',near:'#22313c',fog:'240,244,246',n:8},
   {name:'Storm clearing',place:'Roan Highlands',season:'summer',time:'day',sky:['#3e4c5e','#7d8c9b','#c9cfcf'],sun:{x:.6,y:.2,c:'255,248,225',r:.25},far:'#8794a2',near:'#1a242d',fog:'210,218,224',n:7,rays:true,clouds:{n:9,c:'150,160,172',shade:'78,88,102'}},
 ];
@@ -98,7 +103,8 @@ export function createScenery(canvas, getLive, opts = {}) {
       const fs=mk(256,256),fg=fs.getContext('2d'),fr=fg.createRadialGradient(128,128,0,128,128,128);
       fr.addColorStop(0,`rgba(${s.fog},.9)`);fr.addColorStop(.5,`rgba(${s.fog},.35)`);fr.addColorStop(1,`rgba(${s.fog},0)`);fg.fillStyle=fr;fg.fillRect(0,0,256,256);o.sprite=fs;
 
-      {
+      if(s.type==='trail'){rnd=mulberry(SEEDS[i]+311);o.trail=buildTrail(s,rand)}
+      else{
         const n=s.n,cuts=[[0,3,.15],[3,5,.45],[5,n,1]];
         cuts.forEach(([a,b,d],k)=>{const[c,g]=layer(),y=ridges(g,s,n,a,b,.44,.42,o,SEEDS[i]);o.groups.push({cv:c,d});rnd=mulberry(SEEDS[i]+77*k+5);o.fogs.push(fogBand(y+H*.02,k===2?4:6,k===2?.7:1,s))});
       }
@@ -174,6 +180,7 @@ export function createScenery(canvas, getLive, opts = {}) {
   }
   function render(g,o,dt){
     drawSky(g,o,dt);
+    if(o.trail)drawTrail(g,o,dt,{W,H,T,RM,mix});
     const drift=RM?0:Math.sin(T*.012+o.t0);
     o.groups.forEach((gp,k)=>{
       const sh=drift*M*W*gp.d*.9;g.drawImage(gp.cv,-o.X+sh,-o.Y,o.ww,o.wh);
