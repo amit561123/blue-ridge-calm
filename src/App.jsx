@@ -200,7 +200,11 @@ export default function App() {
       const st = liveState(weather);
       setLiveLabel(st.label);
       if (st.scene >= 0 && st.scene !== sceneRef.current) { hashName.current = 'live'; sceneryRef.current?.goTo(st.scene); }
-      if (weather) setMix((m) => ({ ...m, rain: { on: st.rain > 0, v: st.rain || m.rain.v }, thunder: { ...m.thunder, on: st.thunder } }));
+      setMix((m) => ({
+        ...m,
+        insects: { ...m.insects, on: st.insects },
+        ...(weather ? { rain: { on: st.rain > 0, v: st.rain || m.rain.v }, thunder: { ...m.thunder, on: st.thunder } } : {}),
+      }));
     };
     update();
     const id = setInterval(update, LIVE_REFRESH_MS);

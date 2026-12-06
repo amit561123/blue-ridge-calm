@@ -20,7 +20,7 @@ export function mountainClock(date = new Date()) {
   const season = month >= 3 && month <= 5 ? 'spring' : month <= 8 && month >= 6 ? 'summer' : month >= 9 && month <= 11 ? 'fall' : 'winter';
   const time = hour >= 5 && hour < 8 ? 'dawn' : hour >= 8 && hour < 17 ? 'day' : hour >= 17 && hour < 20 ? 'dusk' : 'night';
   const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(date);
-  return { season, time, clock };
+  return { season, time, clock, month };
 }
 
 /** WMO weather code → what the site can show. */
@@ -46,7 +46,7 @@ export async function fetchWeather(signal) {
  * then only the season and time of day are used.
  */
 export function liveState(weather, date = new Date()) {
-  const { season, time, clock } = mountainClock(date);
+  const { season, time, clock, month } = mountainClock(date);
   let view = VIEW_FOR[season][time];
   if (weather?.kind === 'storm') view = 'Storm clearing';
   else if (weather?.kind === 'snow') view = time === 'night' ? 'Moonlit night' : 'Winter snow';
@@ -56,6 +56,8 @@ export function liveState(weather, date = new Date()) {
     scene: byName(view),
     rain: wet ? Math.min(90, Math.round(35 + weather.precip * 25)) : 0,
     thunder: weather?.kind === 'storm',
+    // katydids and crickets sing on warm nights from midsummer into fall (common true katydid: July–November)
+    insects: month >= 7 && month <= 10 && (time === 'dusk' || time === 'night') && weather?.kind !== 'snow',
     label: ['Live', SPOT.name, clock, weather?.words].filter(Boolean).join(' · '),
   };
 }

@@ -130,9 +130,10 @@ export function createSoundscape({ audioBase = './audio/' } = {}) {
     const l = A.createOscillator(), d = A.createGain(); l.frequency.value = rate; d.gain.value = depth; l.connect(d); d.connect(f.frequency); l.start();
   }
 
-  /* night insects: katydids ("ka-ty-did", raspy pulses) and crickets (pure trilled chirps) */
+  /* night insects: common true katydids ("ka-ty-did", raspy pulses peaking near 4 kHz, like the
+     northern populations of the eastern US) and crickets (pure trilled chirps) */
   const raspBuf = clickBuf(35, 12);
-  const katydids = [0, 1, 2].map(() => ({ pan: rand(-0.9, 0.9), f: rand(4200, 6200), next: 0, gain: rand(0.08, 0.18) }));
+  const katydids = [0, 1, 2].map(() => ({ pan: rand(-0.9, 0.9), f: rand(3600, 4500), next: 0, gain: rand(0.08, 0.18) }));
   function katydid(k, t) {
     const n = Math.random() < 0.5 ? 2 : 3;
     for (let i = 0; i < n; i++) burst(raspBuf, t + i * 0.11, k.f, 3, k.gain, k.pan, synth.insects);
