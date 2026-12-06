@@ -49,6 +49,13 @@ svg:not(.art) { width: 22px; height: 22px; fill: none; stroke: currentColor; str
 .view-meta > span { color: var(--dim); font-size: 14.5px; }
 .chip { justify-self: start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 12.5px; color: var(--ink) !important; }
 
+/* photo strip */
+.photo-strip { margin-top: 40px; }
+.photo-strip ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 14px; }
+.photo-strip a { display: grid; gap: 6px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.photo-strip img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; background: var(--band); border: 1px solid var(--line); }
+.photo-strip a:hover img { border-color: rgba(255, 255, 255, .35); }
+
 /* birds and sounds */
 .sounds-band { background: var(--band); }
 .two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }

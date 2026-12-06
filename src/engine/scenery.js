@@ -6,7 +6,8 @@ export const ZOOM_MIN = 0.65;
 export const ZOOM_MAX = 1.25;
 
 // Each view: a place it is inspired by, season and time of day (they choose which birds sing), sky stops (top, middle, horizon), light source, ridge colours far -> near, fog tint,
-// plus optional features: grad (seasonal crest-to-base colours), snowCap, leaves (falling leaf count), clouds, rays, snow, fence (Parkway overlook), moon, sea-of-clouds fog.
+// type:'photo' views show a real photograph (photo.base + '/proxymdres.jpg' or '/proxyhires.jpg') instead.
+// Painted views also take optional features: grad (seasonal crest-to-base colours), snowCap, leaves (falling leaf count), clouds, rays, snow, fence (Parkway overlook), moon, sea-of-clouds fog.
 export const SCENES = [
   {name:'Dawn',place:'Grandfather Mountain',season:'summer',time:'dawn',sky:['#7f97b8','#c9b6c8','#f6caa6'],sun:{x:.7,y:.44,c:'255,222,186',r:.24,disc:true},far:'#b9bfd2',near:'#1b2a3b',fog:'255,236,226',n:7},
   {name:'Spring',place:'Craggy Gardens',grad:['#f2c9d8','#b8db8c','#5f9a56','#2a4d3f'],season:'spring',time:'day',sky:['#5f95c9','#9cc4e4','#d9ebf3'],sun:{x:.2,y:.15,c:'255,253,240',r:.3},far:'#a3bcd0',near:'#2b4733',fog:'235,245,250',n:7,clouds:{n:6,c:'255,255,255',shade:'196,210,224'}},
@@ -20,6 +21,16 @@ export const SCENES = [
   {name:'Winter snow',place:'Mount Mitchell',grad:['#ffffff','#d3dee9','#8499b1','#33455c'],gradAmt:.85,season:'winter',time:'day',sky:['#8fa3b8','#bfccd8','#e6ebef'],sun:{x:.35,y:.25,c:'255,255,250',r:.3},far:'#b9c6d3',near:'#425466',fog:'240,245,250',n:7,snowCap:true,snow:520},
   {name:'Misty morning',place:'Doughton Park',season:'spring',time:'dawn',sky:['#8a9aa8','#b4c0c8','#dde3e4'],sun:{x:.4,y:.3,c:'250,250,245',r:.35},far:'#aab6c0',near:'#22313c',fog:'240,244,246',n:8},
   {name:'Storm clearing',place:'Roan Highlands',season:'summer',time:'day',sky:['#3e4c5e','#7d8c9b','#c9cfcf'],sun:{x:.6,y:.2,c:'255,248,225',r:.25},far:'#8794a2',near:'#1a242d',fog:'210,218,224',n:7,rays:true,clouds:{n:9,c:'150,160,172',shade:'78,88,102'}},
+  // Photographs: public-domain images from the National Park Service's NPGallery, loaded from npgallery.nps.gov.
+  {name:'Sunset over Mount Pisgah',type:'photo',place:'Mount Pisgah',season:'summer',time:'dusk',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/52020fbe8d8f4aa597fcbbc2efcde571',w:3000,h:2000,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/52020fbe-8d8f-4aa5-97fc-bbc2efcde571'}},
+  {name:'Graveyard Fields in fall',type:'photo',place:'Graveyard Fields',season:'fall',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/BLRI/GetAsset/298fe500cea34426a2c4e5d010e50505',w:5059,h:1685,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/298fe500-cea3-4426-a2c4-e5d010e50505'}},
+  {name:'Parkway in summer',type:'photo',place:'Mount Pisgah area',season:'summer',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/d2a4c80644c544e2a103d6473c1d7631',w:3680,h:2456,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/d2a4c806-44c5-44e2-a103-d6473c1d7631'}},
+  {name:'Parkway in fall',type:'photo',place:'Near Humpback Rocks, Virginia',season:'fall',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/3a47f329-a568-4e84-89b0-34369917d75b',w:2000,h:1500,credit:'NPS/Victoria Stauffenberg',page:'https://npgallery.nps.gov/AssetDetail/3a47f329-a568-4e84-89b0-34369917d75b'}},
+  {name:'Mount Craig and Balsam Cone',type:'photo',place:'Mount Mitchell area',season:'summer',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/ad9ddf4886a84291a627afe663f80f19',w:3680,h:2456,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/ad9ddf48-86a8-4291-a627-afe663f80f19'}},
+  {name:'From Craggy Pinnacle',type:'photo',place:'Craggy Pinnacle',season:'summer',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/ef42826a-5f2c-4725-a5ae-3e86b3b6fcd0',w:2592,h:1728,credit:'National Park Service',page:'https://npgallery.nps.gov/AssetDetail/ef42826a-5f2c-4725-a5ae-3e86b3b6fcd0'}},
+  {name:'Graveyard Fields',type:'photo',place:'Graveyard Fields Overlook',season:'summer',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/ec98371abd634409a1a36cc5bdbf2873',w:3680,h:2456,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/ec98371a-bd63-4409-a1a3-6cc5bdbf2873'}},
+  {name:'Mount Pisgah',type:'photo',place:'Mount Pisgah area',season:'summer',time:'day',sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/BLRI/GetAsset/be212bdf71934f1b833f645756d44e74',w:2808,h:1872,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/be212bdf-7193-4f1b-833f-645756d44e74'}},
+  {name:'Looking Glass Rock in winter',type:'photo',place:'Looking Glass Rock',season:'winter',time:'day',snow:160,sky:['#5b6f8a','#8ea3b8','#c9d3dc'],sun:{x:.5,y:.3,c:'255,255,250',r:.3},far:'#7f90a3',near:'#1c2630',fog:'225,232,238',photo:{base:'https://npgallery.nps.gov/GetAsset/1050e71e676b463ebcd947e4777ec1de',w:3661,h:1362,credit:'NPS/A. Armstrong',page:'https://npgallery.nps.gov/AssetDetail/1050e71e-676b-463e-bcd9-47e4777ec1de'}},
 ];
 
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -27,6 +38,7 @@ const hex=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
 const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join('')};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c};
 const M=.06; // parallax margin per side
+const PHOTO_CACHE=new Map(); // photos load once and are shared between rebuilds
 
 /**
  * @param {HTMLCanvasElement} canvas
@@ -98,7 +110,8 @@ export function createScenery(canvas, getLive, opts = {}) {
       const fs=mk(256,256),fg=fs.getContext('2d'),fr=fg.createRadialGradient(128,128,0,128,128,128);
       fr.addColorStop(0,`rgba(${s.fog},.9)`);fr.addColorStop(.5,`rgba(${s.fog},.35)`);fr.addColorStop(1,`rgba(${s.fog},0)`);fg.fillStyle=fr;fg.fillRect(0,0,256,256);o.sprite=fs;
 
-      {
+      if(s.type==='photo')o.photo=loadPhoto(s);
+      else{
         const n=s.n,cuts=[[0,3,.15],[3,5,.45],[5,n,1]];
         cuts.forEach(([a,b,d],k)=>{const[c,g]=layer(),y=ridges(g,s,n,a,b,.44,.42,o,SEEDS[i]);o.groups.push({cv:c,d});rnd=mulberry(SEEDS[i]+77*k+5);o.fogs.push(fogBand(y+H*.02,k===2?4:6,k===2?.7:1,s))});
       }
@@ -144,6 +157,35 @@ export function createScenery(canvas, getLive, opts = {}) {
   }
 
   /* ---------- per-frame drawing ---------- */
+  /* ---------- photographs ---------- */
+  function loadPhoto(s){
+    const key=s.photo.base;
+    if(PHOTO_CACHE.has(key))return PHOTO_CACHE.get(key);
+    const big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>1700||s.photo.w/s.photo.h>2;
+    const p={img:new Image(),ok:false,failed:false};
+    p.img.decoding='async';
+    p.img.onload=()=>{p.ok=true};p.img.onerror=()=>{p.failed=true};
+    p.img.src=`${s.photo.base}/${big?'proxyhires':'proxymdres'}.jpg`;
+    PHOTO_CACHE.set(key,p);
+    return p;
+  }
+  function drawPhoto(g,o){
+    const {X,Y}=o,RW=W+2*X,RH=H+2*Y,s=o.s,p=o.photo;
+    const bg=g.createLinearGradient(0,-Y,0,H+Y);bg.addColorStop(0,s.sky[0]);bg.addColorStop(.6,s.sky[2]);bg.addColorStop(1,s.near);
+    g.fillStyle=bg;g.fillRect(-X,-Y,RW,RH);
+    if(p.ok){
+      // slow pan and gentle zoom over the photo; panoramas glide side to side
+      const iw=p.img.naturalWidth,ih=p.img.naturalHeight,pano=iw/ih>(RW/RH)*1.25;
+      const z=Math.max(RW/iw,RH/ih)*(pano?1.03:1.1+(RM?0:.04*Math.sin(T*.01+o.t0)));
+      const dw=iw*z,dh=ih*z,px=RM?.5:.5+.5*Math.sin(T*(pano?.012:.008)+o.t0),py=RM?.5:.5+.3*Math.sin(T*.006+o.t0*2);
+      g.drawImage(p.img,-X-(dw-RW)*px,-Y-(dh-RH)*py,dw,dh);
+    }else{
+      g.fillStyle='rgba(255,255,255,.75)';g.font='15px "Nunito Sans", system-ui, sans-serif';g.textAlign='center';
+      g.fillText(p.failed?'This photo could not load. Check your connection, or pick a painted view.':'Loading photo…',W/2,H*.72);
+      g.textAlign='start';
+    }
+  }
+
   function drawSky(g,o,dt){
     const s=o.s,{X,Y}=o,u=s.sun;
     const gr=g.createLinearGradient(0,0,0,H*.8);gr.addColorStop(0,s.sky[0]);gr.addColorStop(.55,s.sky[1]);gr.addColorStop(1,s.sky[2]);
@@ -173,7 +215,7 @@ export function createScenery(canvas, getLive, opts = {}) {
     g.globalAlpha=1;
   }
   function render(g,o,dt){
-    drawSky(g,o,dt);
+    if(o.photo)drawPhoto(g,o);else drawSky(g,o,dt);
     const drift=RM?0:Math.sin(T*.012+o.t0);
     o.groups.forEach((gp,k)=>{
       const sh=drift*M*W*gp.d*.9;g.drawImage(gp.cv,-o.X+sh,-o.Y,o.ww,o.wh);
@@ -242,7 +284,8 @@ export function createScenery(canvas, getLive, opts = {}) {
     if(i===curI)return;
     fade={i,o:get(i,cur.E),p:0};clock=0;opts.onScene?.(i);
   }
-  const next=()=>goTo((fade?fade.i:curI)+1);
+  // "next" and the automatic rotation stay within the same kind of view: painted or photo
+  const next=()=>{const from=fade?fade.i:curI,kind=SCENES[from].type==='photo';for(let k=1;k<=SCENES.length;k++){const j=(from+k)%SCENES.length;if((SCENES[j].type==='photo')===kind)return goTo(j)}};
   function size(){
     W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,1.5);
     for(const c of[canvas,buf]){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR)}

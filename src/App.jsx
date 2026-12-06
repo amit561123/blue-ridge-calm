@@ -116,7 +116,7 @@ export default function App() {
   useEffect(() => {
     if (!started) return undefined;
     const v = SCENES[scene];
-    setViewLabel({ name: v.name, place: v.place, at: Date.now() });
+    setViewLabel({ name: v.name, place: v.place, credit: v.photo ? `Photo: ${v.photo.credit} · public domain` : '', at: Date.now() });
     track('View', { name: v.name });
     const id = setTimeout(() => setViewLabel(null), 4500);
     return () => clearTimeout(id);
@@ -378,7 +378,7 @@ export default function App() {
 
       {!clean && viewLabel && (
         <div key={viewLabel.at} className="view-label" aria-live="polite">
-          {viewLabel.name}<span>{live && liveLabel ? liveLabel : viewLabel.place}</span>
+          {viewLabel.name}<span>{live && liveLabel ? liveLabel : viewLabel.place}</span>{viewLabel.credit && <span className="credit">{viewLabel.credit}</span>}
         </div>
       )}
       {toast && <div key={toast.at} className="toast" role="status">{toast.text}</div>}

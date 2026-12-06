@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { LiveIcon } from './Icons.jsx';
 
-const swatch = (v) => ({ background: `linear-gradient(180deg, ${v.sky[0]}, ${v.sky[2]} 55%, ${v.far} 56%, ${v.near})` });
+const swatch = (v) => (v.photo
+  ? { background: `${v.near} url("${v.photo.base}/thumbxlarge.png") center / cover` }
+  : { background: `linear-gradient(180deg, ${v.sky[0]}, ${v.sky[2]} 55%, ${v.far} 56%, ${v.near})` });
 
 /** Glass panel: Live mode, mood presets and every Blue Ridge view; picking one crossfades to it. */
 export default function ViewPicker({ open, views, current, onPick, onClose, presets = [], onPreset, live, onLive }) {
@@ -43,17 +45,21 @@ export default function ViewPicker({ open, views, current, onPick, onClose, pres
           </ul>
         </>
       )}
-      <p className="views-head">Views</p>
-      <ul>
-        {views.map((v, i) => (
-          <li key={v.name}>
-            <button type="button" aria-current={i === current} onClick={() => { onPick(i); onClose(); }}>
-              <span className="swatch" style={swatch(v)} />
-              <span className="vi-text"><span>{v.name}</span><small>{v.place}</small></span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {[['Painted views', false], ['Photographs · National Park Service', true]].map(([title, photo]) => (
+        <div key={title}>
+          <p className="views-head">{title}</p>
+          <ul>
+            {views.map((v, i) => (!!v.photo === photo) && (
+              <li key={v.name}>
+                <button type="button" aria-current={i === current} onClick={() => { onPick(i); onClose(); }}>
+                  <span className="swatch" style={swatch(v)} />
+                  <span className="vi-text"><span>{v.name}</span><small>{v.place}</small></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

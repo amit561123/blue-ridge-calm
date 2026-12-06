@@ -77,7 +77,7 @@ function Views() {
         <h2 id="views-title">Twelve views across the seasons</h2>
         <p className="sub">Each view is inspired by a real place along the Blue Ridge, and the birds you hear change with its season and time of day. Pick one to open it.</p>
         <ul className="view-grid">
-          {SCENES.map((s, i) => (
+          {SCENES.map((s, i) => !s.photo && (
             <li key={s.name}>
               <a href={`${APP}#${slug(s.name)}`} className="view-card">
                 <SceneArt scene={s} id={i} className="view-art" />
@@ -90,6 +90,20 @@ function Views() {
             </li>
           ))}
         </ul>
+        <div className="photo-strip">
+          <h3>Or switch to real photographs</h3>
+          <p className="fine">Nine public-domain photos of the Blue Ridge Parkway from the National Park Service, with the same rain, birdsong and timers.</p>
+          <ul>
+            {SCENES.filter((s) => s.photo).map((s) => (
+              <li key={s.name}>
+                <a href={`${APP}#${slug(s.name)}`} title={`${s.name} · ${s.photo.credit}`}>
+                  <img src={`${s.photo.base}/thumbxlarge.png`} alt={`${s.name}, ${s.place}`} loading="lazy" width="200" height="133" />
+                  <span>{s.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

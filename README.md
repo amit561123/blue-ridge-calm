@@ -4,7 +4,8 @@
 
 A calm, full-screen React site of the Blue Ridge Mountains, with the birds that sing there and gentle nature sounds, for sleep, focus and rest.
 
-- **12 views**, each inspired by a real place (Grandfather Mountain, Linn Cove Viaduct, Mount Mitchell and more), across the seasons and times of day.
+- **12 painted views**, each inspired by a real place (Grandfather Mountain, Linn Cove Viaduct, Mount Mitchell and more), across the seasons and times of day.
+- **9 photographs** of the Blue Ridge Parkway: public-domain images from the National Park Service's NPGallery, loaded from npgallery.nps.gov, with a slow pan and the same sounds and weather. Credits are in the About panel.
 - **17 Blue Ridge bird species**, each with its own song, chosen by the view's season and time of day. Tap the bird's name for a short card and a link to its real song.
 - **7 sound layers**: birds, rain, creek, wind, night insects, distant thunder (with lightning on screen) and a campfire, each with gentle variation so long sessions never sound like a loop.
 - **Live Blue Ridge**: the view follows the real time, season and weather near Asheville (weather from Open-Meteo).

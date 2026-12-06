@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { SCENES } from '../engine/scenery.js';
 
 /** About panel: what the site is, how to use it, and credits. Also gives search engines real text to index. */
 export default function About({ open, onClose, credits = [] }) {
@@ -19,7 +20,7 @@ export default function About({ open, onClose, credits = [] }) {
           A quiet window onto the Blue Ridge Mountains for sleep, focus and rest. Twelve animated views follow the
           seasons and the time of day, from spring blossoms and summer haze to fall color, winter snow and moonlit
           nights. Each view is inspired by a real place, from Grandfather Mountain to Mount Mitchell; they are
-          paintings of a mood, not exact drawings of the spot.
+          paintings of a mood, not exact drawings of the spot. You can also switch to real photographs of the Blue Ridge Parkway in the view picker.
         </p>
         <p>
           The birds you hear are species that live in these mountains, such as the wood thrush, veery, Carolina wren,
@@ -44,6 +45,13 @@ export default function About({ open, onClose, credits = [] }) {
             : 'Every sound is generated live in your browser. Bird songs are modelled on published descriptions of the real songs, so they are imitations, not recordings.'}
         </p>
         {credits.length > 0 && <ul className="credits">{credits.map((c) => <li key={c}>{c}</li>)}</ul>}
+        <h3>Photographs</h3>
+        <p className="small">The photographs are public-domain images from the National Park Service’s NPGallery, shown directly from npgallery.nps.gov:</p>
+        <ul className="credits">
+          {SCENES.filter((v) => v.photo).map((v) => (
+            <li key={v.name}><a href={v.photo.page} target="_blank" rel="noopener noreferrer">{v.name}</a>, {v.photo.credit}</li>
+          ))}
+        </ul>
         <p className="small">Weather for Live mode from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Bird facts link to Cornell Lab’s All About Birds.</p>
         <button type="button" className="about-close" onClick={onClose}>Close</button>
       </div>
