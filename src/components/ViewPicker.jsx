@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { LiveIcon } from './Icons.jsx';
 
-/** Glass panel listing every Blue Ridge view; picking one crossfades to it. */
-export default function ViewPicker({ open, views, current, onPick, onClose, presets = [], onPreset }) {
+const swatch = (v) => ({ background: `linear-gradient(180deg, ${v.sky[0]}, ${v.sky[2]} 55%, ${v.far} 56%, ${v.near})` });
+
+/** Glass panel: Live mode, mood presets and every Blue Ridge view; picking one crossfades to it. */
+export default function ViewPicker({ open, views, current, onPick, onClose, presets = [], onPreset, live, onLive }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -17,6 +20,14 @@ export default function ViewPicker({ open, views, current, onPick, onClose, pres
   if (!open) return null;
   return (
     <div ref={ref} className="views ui" role="dialog" aria-label="Choose a view">
+      <ul>
+        <li>
+          <button type="button" aria-pressed={live} className="live-item" onClick={() => { onLive(); onClose(); }}>
+            <span className="swatch live-swatch"><LiveIcon /></span>
+            <span className="vi-text"><span>Live Blue Ridge</span><small>{live ? 'On · follows real time and weather' : 'Real time and weather'}</small></span>
+          </button>
+        </li>
+      </ul>
       {presets.length > 0 && (
         <>
           <p className="views-head">Moods</p>
@@ -24,25 +35,21 @@ export default function ViewPicker({ open, views, current, onPick, onClose, pres
             {presets.map((p) => (
               <li key={p.id}>
                 <button type="button" onClick={() => { onPreset(p); onClose(); }}>
-                  <span className="swatch" style={{ background: `linear-gradient(180deg, ${views[p.scene].sky[0]}, ${views[p.scene].sky[2]} 55%, ${views[p.scene].far} 56%, ${views[p.scene].near})` }} />
-                  {p.name}
+                  <span className="swatch" style={swatch(views[p.scene])} />
+                  <span className="vi-text"><span>{p.name}</span></span>
                 </button>
               </li>
             ))}
           </ul>
-          <p className="views-head">Views</p>
         </>
       )}
+      <p className="views-head">Views</p>
       <ul>
         {views.map((v, i) => (
           <li key={v.name}>
-            <button
-              type="button"
-              aria-current={i === current}
-              onClick={() => { onPick(i); onClose(); }}
-            >
-              <span className="swatch" style={{ background: `linear-gradient(180deg, ${v.sky[0]}, ${v.sky[2]} 55%, ${v.far} 56%, ${v.near})` }} />
-              {v.name}
+            <button type="button" aria-current={i === current} onClick={() => { onPick(i); onClose(); }}>
+              <span className="swatch" style={swatch(v)} />
+              <span className="vi-text"><span>{v.name}</span><small>{v.place}</small></span>
             </button>
           </li>
         ))}

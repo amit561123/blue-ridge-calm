@@ -2,12 +2,18 @@
 
 **Live:** https://amit561123.github.io/blue-ridge-calm/
 
-A calm, full-screen React site that shows moving scenes of the Blue Ridge Mountains, with birdsong and rain sounds.
+A calm, full-screen React site of the Blue Ridge Mountains, with the birds that sing there and gentle nature sounds, for sleep, focus and rest.
 
-Everything is generated in the browser, so there are no video or audio files to download or license.
-- **Scenery:** a canvas engine draws layered ridges, drifting fog, rain and passing birds.
-- **Sound:** a Web Audio engine synthesizes the rain and birdsong.
-- **Birds:** 17 species that live in the Blue Ridge each have their own synthesized song, based on published descriptions of the real songs (`src/engine/birds.js`). Which birds sing depends on the view's season and time of day: thrushes at dawn and dusk, warblers and vireos on summer days, chickadees, titmice, juncos and white-throated sparrows in winter, and barred owls and whip-poor-wills at night. A caption shows the bird that is singing.
+- **12 views**, each inspired by a real place (Grandfather Mountain, Linn Cove Viaduct, Mount Mitchell and more), across the seasons and times of day.
+- **17 Blue Ridge bird species**, each with its own song, chosen by the view's season and time of day. Tap the bird's name for a short card and a link to its real song.
+- **7 sound layers**: birds, rain, creek, wind, night insects, distant thunder (with lightning on screen) and a campfire, each with gentle variation so long sessions never sound like a loop.
+- **Live Blue Ridge**: the view follows the real time, season and weather near Asheville (weather from Open-Meteo).
+- **Moods**: ready-made view and sound combinations, each with its own link.
+- **Timers**: a sleep timer that fades out, a 25/5 focus timer, and a dark sleep mode.
+- **Share links** for every view and mood; **clean** and **embed** versions (see EMBED.md).
+- **Phones**: plays on the lock screen where the browser allows, installs as an app, works offline.
+
+Everything is generated in the browser, so it works with no media files. Real recordings can replace any sound: see AUDIO.md.
 
 ## Run it
 
@@ -21,33 +27,44 @@ npm run build     # production build in dist/
 
 ```
 src/
-  App.jsx                    state, engines wiring, sleep timer, keyboard shortcuts
+  App.jsx                    state, engines wiring, live mode, timers, links, keyboard shortcuts
   components/
     StartOverlay.jsx         "Tap to begin" (audio must start from a user gesture)
-    Mixer.jsx                bird / rain toggles + volumes, play/pause + master volume
-    CornerControls.jsx       sleep timer, zoom out / in, views, next view, fullscreen
-    ViewPicker.jsx           list of all Blue Ridge views to jump to
-    Icons.jsx
+    Mixer.jsx                birds / rain in the bar, all seven layers in the Sounds panel
+    CornerControls.jsx       sleep timer, views, next, share, and the More menu
+    ViewPicker.jsx           Live mode, moods and all views
+    Extras.jsx               bird card, focus timer readout, sleep mode screen
+    About.jsx, Icons.jsx
   engine/
-    scenery.js               canvas scenery: the views (SCENES), fog, camera drift, crossfades, zoom
-    soundscape.js            Web Audio synthesis of the rain and bird layers
-    birds.js                 Blue Ridge species, their songs, seasons and times of day
+    scenery.js               canvas scenery: the views (SCENES), fog, leaves, snow, lightning, zoom, 30 fps cap
+    soundscape.js            Web Audio synthesis of every layer, optional recordings, lock-screen output
+    birds.js                 Blue Ridge species: songs, seasons, times of day, facts, links
+  lib/
+    routes.js                shareable #links, moods, clean / embed modes
+    live.js                  Live Blue Ridge: Eastern Time season and time of day, Asheville weather
+    analytics.js             optional Plausible analytics
   hooks/
     useStoredState.js        state remembered in localStorage
     useIdle.js               hides the controls after 3 s without activity
+public/
+  manifest.webmanifest, sw.js, icons    install as an app, offline support
+  audio/                                optional real recordings (AUDIO.md)
 ```
 
 ## Controls
 
-- **Sound:** turn birds and rain on or off and set each volume. Use the master control for play/pause and overall volume.
-- **Corner buttons:** sleep timer (15, 30 or 60 minutes, then a 30-second fade), zoom out and in, view picker, next view, fullscreen.
-- **Views (12):** Dawn, Spring, Sea of clouds, Summer, Golden hour, Fall, Overlook at sunset, Blue hour, Moonlit night, Winter snow, Misty morning, Storm clearing. They rotate every 2½ minutes. To add your own, add an entry to `SCENES` in `scenery.js`.
-- **Keyboard:** `Space` play/pause, `1` `2` turn birds and rain on and off, `-` / `+` zoom, `V` view picker, `N` next view, `F` fullscreen.
-- **Remembered:** your sound mix and zoom level are saved in localStorage.
+- **Bottom bar:** birds and rain, the Sounds panel for all seven layers, play/pause and master volume.
+- **Top corner:** sleep timer, views, next view, share, and **More**: Live Blue Ridge, focus timer, sleep mode, clean mode, zoom, fullscreen, install, About.
+- **Keyboard:** `Space` play/pause, `1`–`7` sound layers, `V` views, `N` next view, `S` share, `C` clean mode, `-` / `+` zoom, `F` fullscreen.
+- **Links:** `#fall`, `#mood-snowy-cabin`, `#live`; add `-clean` or `-embed` to any of them.
 
-## Using real footage instead
+## Analytics (optional)
 
-To use real video, replace the `<canvas>` in `App.jsx` with a `<video autoPlay muted loop playsInline>` per scene. The sound engine stays the same.
+The site can report anonymous visits and a few events (Start, View, Mood, Share, Live, Focus, Install) to [Plausible](https://plausible.io), which uses no cookies.
+
+1. Create a Plausible site for `amit561123.github.io/blue-ridge-calm`.
+2. In this repo: **Settings → Secrets and variables → Actions → Variables → New repository variable**: name `PLAUSIBLE_DOMAIN`, value `amit561123.github.io/blue-ridge-calm`.
+3. Push any change (or re-run the deploy). With no variable set, no analytics code loads.
 
 ## Deploying
 

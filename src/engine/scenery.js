@@ -5,21 +5,21 @@
 export const ZOOM_MIN = 0.65;
 export const ZOOM_MAX = 1.25;
 
-// Each view: season and time of day (they choose which birds sing), sky stops (top, middle, horizon), light source, ridge colours far -> near, fog tint,
+// Each view: a place it is inspired by, season and time of day (they choose which birds sing), sky stops (top, middle, horizon), light source, ridge colours far -> near, fog tint,
 // plus optional features: grad (seasonal crest-to-base colours), snowCap, leaves (falling leaf count), clouds, rays, snow, fence (Parkway overlook), moon, sea-of-clouds fog.
 export const SCENES = [
-  {name:'Dawn',season:'summer',time:'dawn',sky:['#7f97b8','#c9b6c8','#f6caa6'],sun:{x:.7,y:.44,c:'255,222,186',r:.24,disc:true},far:'#b9bfd2',near:'#1b2a3b',fog:'255,236,226',n:7},
-  {name:'Spring',grad:['#f2c9d8','#b8db8c','#5f9a56','#2a4d3f'],season:'spring',time:'day',sky:['#5f95c9','#9cc4e4','#d9ebf3'],sun:{x:.2,y:.15,c:'255,253,240',r:.3},far:'#a3bcd0',near:'#2b4733',fog:'235,245,250',n:7,clouds:{n:6,c:'255,255,255',shade:'196,210,224'}},
-  {name:'Sea of clouds',season:'summer',time:'dawn',sky:['#5c6f9c','#d4a7a8','#f9d3a6'],sun:{x:.5,y:.42,c:'255,226,190',r:.26,disc:true},far:'#9a9db6',near:'#1d2536',fog:'255,240,232',n:7,fogMul:1.9,fogH:1.8,fogN:4},
-  {name:'Summer',grad:['#9ccf6b','#4f9447','#256138','#143325'],season:'summer',time:'day',sky:['#3f7fc0','#7fb3df','#cfe6f2'],sun:{x:.5,y:.1,c:'255,255,245',r:.32},far:'#8fb0c8',near:'#1c3620',fog:'230,240,248',n:8,fogMul:.7,clouds:{n:8,c:'255,255,255',shade:'190,204,222'}},
-  {name:'Golden hour',season:'summer',time:'dusk',sky:['#6c5f92','#ee9a77','#ffd28c'],sun:{x:.3,y:.5,c:'255,204,128',r:.3,disc:true},far:'#c99da1',near:'#241e32',fog:'255,214,192',n:8},
-  {name:'Fall',leaves:60,grad:['#f6b24a','#e06a2c','#a83a34','#4a2433'],season:'fall',time:'day',sky:['#5a8fc4','#94bde0','#e3eef2'],sun:{x:.78,y:.18,c:'255,248,230',r:.3},far:'#a7b4c8',near:'#3a2a24',fog:'245,240,235',n:8,clouds:{n:5,c:'255,255,255',shade:'205,212,225'}},
-  {name:'Overlook at sunset',leaves:26,season:'fall',time:'dusk',sky:['#4a4f86','#e0846a','#ffcf7d'],sun:{x:.62,y:.5,c:'255,190,110',r:.32,disc:true},far:'#c28a8e',near:'#1e1a2a',fog:'255,205,180',n:7,rays:true,fence:true},
-  {name:'Blue hour',season:'summer',time:'dusk',sky:['#16223f','#3b5382','#93a8c8'],sun:{x:.52,y:.6,c:'196,212,255',r:.22},far:'#6c82a6',near:'#0d1525',fog:'186,202,230',n:7,stars:true},
-  {name:'Moonlit night',season:'summer',time:'night',sky:['#070d1c','#132242','#2c4166'],sun:{x:.72,y:.2,c:'215,225,255',r:.18,moon:true},far:'#3d4f72',near:'#060a14',fog:'150,170,210',n:7,stars:true},
-  {name:'Winter snow',grad:['#ffffff','#d3dee9','#8499b1','#33455c'],gradAmt:.85,season:'winter',time:'day',sky:['#8fa3b8','#bfccd8','#e6ebef'],sun:{x:.35,y:.25,c:'255,255,250',r:.3},far:'#b9c6d3',near:'#425466',fog:'240,245,250',n:7,snowCap:true,snow:520},
-  {name:'Misty morning',season:'spring',time:'dawn',sky:['#8a9aa8','#b4c0c8','#dde3e4'],sun:{x:.4,y:.3,c:'250,250,245',r:.35},far:'#aab6c0',near:'#22313c',fog:'240,244,246',n:8},
-  {name:'Storm clearing',season:'summer',time:'day',sky:['#3e4c5e','#7d8c9b','#c9cfcf'],sun:{x:.6,y:.2,c:'255,248,225',r:.25},far:'#8794a2',near:'#1a242d',fog:'210,218,224',n:7,rays:true,clouds:{n:9,c:'150,160,172',shade:'78,88,102'}},
+  {name:'Dawn',place:'Grandfather Mountain',season:'summer',time:'dawn',sky:['#7f97b8','#c9b6c8','#f6caa6'],sun:{x:.7,y:.44,c:'255,222,186',r:.24,disc:true},far:'#b9bfd2',near:'#1b2a3b',fog:'255,236,226',n:7},
+  {name:'Spring',place:'Craggy Gardens',grad:['#f2c9d8','#b8db8c','#5f9a56','#2a4d3f'],season:'spring',time:'day',sky:['#5f95c9','#9cc4e4','#d9ebf3'],sun:{x:.2,y:.15,c:'255,253,240',r:.3},far:'#a3bcd0',near:'#2b4733',fog:'235,245,250',n:7,clouds:{n:6,c:'255,255,255',shade:'196,210,224'}},
+  {name:'Sea of clouds',place:'Waterrock Knob',season:'summer',time:'dawn',sky:['#5c6f9c','#d4a7a8','#f9d3a6'],sun:{x:.5,y:.42,c:'255,226,190',r:.26,disc:true},far:'#9a9db6',near:'#1d2536',fog:'255,240,232',n:7,fogMul:1.9,fogH:1.8,fogN:4},
+  {name:'Summer',place:'Skyline Drive, Shenandoah',grad:['#9ccf6b','#4f9447','#256138','#143325'],season:'summer',time:'day',sky:['#3f7fc0','#7fb3df','#cfe6f2'],sun:{x:.5,y:.1,c:'255,255,245',r:.32},far:'#8fb0c8',near:'#1c3620',fog:'230,240,248',n:8,fogMul:.7,clouds:{n:8,c:'255,255,255',shade:'190,204,222'}},
+  {name:'Golden hour',place:'Max Patch',season:'summer',time:'dusk',sky:['#6c5f92','#ee9a77','#ffd28c'],sun:{x:.3,y:.5,c:'255,204,128',r:.3,disc:true},far:'#c99da1',near:'#241e32',fog:'255,214,192',n:8},
+  {name:'Fall',place:'Linn Cove Viaduct',leaves:60,grad:['#f6b24a','#e06a2c','#a83a34','#4a2433'],season:'fall',time:'day',sky:['#5a8fc4','#94bde0','#e3eef2'],sun:{x:.78,y:.18,c:'255,248,230',r:.3},far:'#a7b4c8',near:'#3a2a24',fog:'245,240,235',n:8,clouds:{n:5,c:'255,255,255',shade:'205,212,225'}},
+  {name:'Overlook at sunset',place:'Graveyard Fields Overlook',leaves:26,season:'fall',time:'dusk',sky:['#4a4f86','#e0846a','#ffcf7d'],sun:{x:.62,y:.5,c:'255,190,110',r:.32,disc:true},far:'#c28a8e',near:'#1e1a2a',fog:'255,205,180',n:7,rays:true,fence:true},
+  {name:'Blue hour',place:'Mount Pisgah',season:'summer',time:'dusk',sky:['#16223f','#3b5382','#93a8c8'],sun:{x:.52,y:.6,c:'196,212,255',r:.22},far:'#6c82a6',near:'#0d1525',fog:'186,202,230',n:7,stars:true},
+  {name:'Moonlit night',place:'Black Balsam Knob',season:'summer',time:'night',sky:['#070d1c','#132242','#2c4166'],sun:{x:.72,y:.2,c:'215,225,255',r:.18,moon:true},far:'#3d4f72',near:'#060a14',fog:'150,170,210',n:7,stars:true},
+  {name:'Winter snow',place:'Mount Mitchell',grad:['#ffffff','#d3dee9','#8499b1','#33455c'],gradAmt:.85,season:'winter',time:'day',sky:['#8fa3b8','#bfccd8','#e6ebef'],sun:{x:.35,y:.25,c:'255,255,250',r:.3},far:'#b9c6d3',near:'#425466',fog:'240,245,250',n:7,snowCap:true,snow:520},
+  {name:'Misty morning',place:'Doughton Park',season:'spring',time:'dawn',sky:['#8a9aa8','#b4c0c8','#dde3e4'],sun:{x:.4,y:.3,c:'250,250,245',r:.35},far:'#aab6c0',near:'#22313c',fog:'240,244,246',n:8},
+  {name:'Storm clearing',place:'Roan Highlands',season:'summer',time:'day',sky:['#3e4c5e','#7d8c9b','#c9cfcf'],sun:{x:.6,y:.2,c:'255,248,225',r:.25},far:'#8794a2',near:'#1a242d',fog:'210,218,224',n:7,rays:true,clouds:{n:9,c:'150,160,172',shade:'78,88,102'}},
 ];
 
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -250,12 +250,15 @@ export function createScenery(canvas, getLive, opts = {}) {
   }
 
   /* ---------- frame loop ---------- */
+  let frameMs=1000/30,autoRotate=true,flashA=0; // 30 fps is plenty for slow scenery and saves battery
   function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(now-last<frameMs-2)return;
     const raw=Math.min(.05,(now-last)/1000);last=now;const dt=paused?0:raw;
     zv+=(ZT-zv)*Math.min(1,raw*2.5);if(Math.abs(ZT-zv)<.001)zv=ZT;
     const need=needE();
     if(cur.E<need-1e-3||(zv===ZT&&cur.E>need+.1))rebuild(need);
-    T+=dt;clock+=dt;if(clock>ROTATE)next();
+    T+=dt;clock+=dt;if(autoRotate&&clock>ROTATE)next();
     cx.setTransform(DPR,0,0,DPR,0,0);cx.save();cam(cx);render(cx,cur,dt);cx.restore();
     if(fade){
       fade.p=Math.min(1,fade.p+dt/FADE);
@@ -264,7 +267,7 @@ export function createScenery(canvas, getLive, opts = {}) {
       if(fade.p>=1){curI=fade.i;cur=fade.o;fade=null;prune()}
     }
     overlays(dt);
-    raf=requestAnimationFrame(frame);
+    if(flashA>.01){cx.setTransform(1,0,0,1,0,0);cx.fillStyle=`rgba(235,240,255,${flashA})`;cx.fillRect(0,0,canvas.width,canvas.height);flashA*=Math.pow(.02,raw);}
   }
 
   let rT=0;
@@ -277,6 +280,13 @@ export function createScenery(canvas, getLive, opts = {}) {
     goTo,
     setZoom(z){ZT=clampZoom(z)},
     setPaused(p){paused=p},
+    /** Sleep mode: redraw only a few times a second. */
+    setLowPower(on){frameMs=on?250:1000/30},
+    /** Live mode picks the view itself, so the automatic rotation stops. */
+    setAutoRotate(on){autoRotate=on;clock=0},
+    /** A lightning flash, used with distant thunder. */
+    flash(strength=1){if(!RM)flashA=Math.min(.5,.18+.3*strength)},
+    current:()=>curI,
     destroy(){cancelAnimationFrame(raf);clearTimeout(rT);window.removeEventListener('resize',onResize);for(const k in cache)delete cache[k]},
   };
 }

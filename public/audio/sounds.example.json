@@ -1,0 +1,11 @@
+{
+  "loops": {
+    "rain": { "file": "rain.mp3", "gain": 1, "credit": "Rain on leaves by NAME, freesound.org/s/000000, CC0" },
+    "creek": { "file": "creek.mp3", "gain": 1, "credit": "Mountain creek by NAME, freesound.org/s/000000, CC BY 4.0" }
+  },
+  "birds": {
+    "woodThrush": [
+      { "file": "wood-thrush-1.mp3", "gain": 1, "credit": "Wood thrush by RECORDIST, xeno-canto XC000000, CC BY-NC-SA 4.0" }
+    ]
+  }
+}

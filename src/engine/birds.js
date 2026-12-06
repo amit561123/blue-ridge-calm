@@ -12,6 +12,8 @@ const ri = (a, b) => Math.floor(r(a, b + 1));
 export const SPECIES = [
   {
     id: 'woodThrush', name: 'Wood thrush', phrase: 'ee-oh-lay',
+    fact: 'It can sing two notes at once, using both sides of its voice box; that is what gives the song its ethereal, layered sound.',
+    url: 'https://www.allaboutbirds.org/guide/Wood_Thrush',
     seasons: ['spring', 'summer'], times: { dawn: 5, dusk: 5, day: 1 }, gap: [2.5, 5], reps: [3, 6],
     // soft low intro notes, a rising flute-like ee-oh-lay (middle note lowest) sung with two voices, then a trill of paired notes
     sing(N, t, a, p) {
@@ -31,6 +33,8 @@ export const SPECIES = [
   },
   {
     id: 'veery', name: 'Veery', phrase: 'a breezy downward spiral',
+    fact: 'A thrush of cool, damp mountain forests. On the Parkway it is one of the northern birds that nest only at higher elevations.',
+    url: 'https://www.allaboutbirds.org/guide/Veery',
     seasons: ['spring', 'summer'], times: { dawn: 4, dusk: 5, day: 0.5 }, gap: [3, 6], reps: [2, 5],
     // overlapping reedy "veer" notes that wobble quickly and step down in pitch
     sing(N, t, a, p) {
@@ -44,6 +48,8 @@ export const SPECIES = [
   },
   {
     id: 'towhee', name: 'Eastern towhee', phrase: 'drink-your-teeeea',
+    fact: 'It forages by hopping backward with both feet at once to scratch through dead leaves.',
+    url: 'https://www.allaboutbirds.org/guide/Eastern_Towhee',
     seasons: ['spring', 'summer', 'fall'], times: { dawn: 3, day: 3, dusk: 1 }, gap: [2.5, 5], reps: [3, 7],
     // two whistled notes, then a fast higher trill
     sing(N, t, a, p) {
@@ -56,6 +62,8 @@ export const SPECIES = [
   },
   {
     id: 'ovenbird', name: 'Ovenbird', phrase: 'tea-CHER, tea-CHER, tea-CHER',
+    fact: 'Named for its domed nest on the forest floor, shaped like an old outdoor bread oven.',
+    url: 'https://www.allaboutbirds.org/guide/Ovenbird',
     seasons: ['spring', 'summer'], times: { dawn: 3, day: 3 }, gap: [5, 10], reps: [2, 4],
     // repeated two-part phrases that get louder
     sing(N, t, a, p) {
@@ -70,6 +78,8 @@ export const SPECIES = [
   },
   {
     id: 'carolinaWren', name: 'Carolina wren', phrase: 'tea-kettle, tea-kettle, tea-kettle',
+    fact: 'A big voice for a small bird. Pairs stay together all year and often sing back and forth.',
+    url: 'https://www.allaboutbirds.org/guide/Carolina_Wren',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { dawn: 3, day: 3, dusk: 1 }, gap: [4, 9], reps: [3, 6],
     // a loud three-note phrase repeated quickly
     sing(N, t, a, p) {
@@ -85,6 +95,8 @@ export const SPECIES = [
   },
   {
     id: 'cardinal', name: 'Northern cardinal', phrase: 'cheer, cheer, birdie-birdie-birdie',
+    fact: 'Both males and females sing, and pairs sometimes trade song phrases.',
+    url: 'https://www.allaboutbirds.org/guide/Northern_Cardinal',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { dawn: 4, day: 2, dusk: 2 }, gap: [3, 7], reps: [3, 6],
     // loud clear down-slurred "cheer" whistles, often followed by fast up-slurred "birdie" notes
     sing(N, t, a, p) {
@@ -97,6 +109,8 @@ export const SPECIES = [
   },
   {
     id: 'chickadee', name: 'Carolina chickadee', phrase: 'fee-bee, fee-bay',
+    fact: 'High in the Smokies and the Blue Ridge, the similar black-capped chickadee takes its place.',
+    url: 'https://www.allaboutbirds.org/guide/Carolina_Chickadee',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { dawn: 3, day: 2 }, gap: [3, 8], reps: [2, 5],
     // four pure whistles alternating high and low; the first and third are very high, the last is lowest
     sing(N, t, a, p) {
@@ -110,6 +124,8 @@ export const SPECIES = [
   },
   {
     id: 'titmouse', name: 'Tufted titmouse', phrase: 'peter-peter-peter',
+    fact: 'In winter it travels in mixed flocks with chickadees, nuthatches and woodpeckers.',
+    url: 'https://www.allaboutbirds.org/guide/Tufted_Titmouse',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { dawn: 3, day: 3 }, gap: [3, 7], reps: [3, 6],
     // a two-part whistle in the 2–4 kHz range, repeated three to five times
     sing(N, t, a, p) {
@@ -124,6 +140,8 @@ export const SPECIES = [
   },
   {
     id: 'junco', name: 'Dark-eyed junco', phrase: 'a ringing musical trill',
+    fact: 'In the southern Appalachians many juncos stay all year, moving downslope in winter and back up to nest.',
+    url: 'https://www.allaboutbirds.org/guide/Dark-eyed_Junco',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { dawn: 2, day: 2 }, gap: [3, 8], reps: [2, 5],
     sing(N, t, a, p) {
       const f = r(3800, 5000), n = ri(14, 24);
@@ -133,6 +151,8 @@ export const SPECIES = [
   },
   {
     id: 'btbWarbler', name: 'Black-throated blue warbler', phrase: 'zur, zur, zreee',
+    fact: 'Males and females look so different that early naturalists described them as two species.',
+    url: 'https://www.allaboutbirds.org/guide/Black-throated_Blue_Warbler',
     seasons: ['spring', 'summer'], times: { dawn: 2, day: 2 }, gap: [4, 9], reps: [3, 6],
     // lazy buzzy notes, the last rising
     sing(N, t, a, p) {
@@ -144,6 +164,8 @@ export const SPECIES = [
   },
   {
     id: 'indigoBunting', name: 'Indigo bunting', phrase: 'what-what, where-where, see-it-see-it',
+    fact: 'It migrates at night and is thought to steer partly by the stars.',
+    url: 'https://www.allaboutbirds.org/guide/Indigo_Bunting',
     seasons: ['summer'], times: { day: 3, dawn: 1 }, gap: [4, 8], reps: [3, 6],
     // sharp notes sung in pairs, each pair at a new pitch, drifting downward
     sing(N, t, a, p) {
@@ -158,6 +180,8 @@ export const SPECIES = [
   },
   {
     id: 'redEyedVireo', name: 'Red-eyed vireo', phrase: 'here I am… where are you?',
+    fact: 'One of the most tireless singers in the forest; a single male can sing thousands of songs in a day.',
+    url: 'https://www.allaboutbirds.org/guide/Red-eyed_Vireo',
     seasons: ['spring', 'summer'], times: { day: 4, dawn: 2, dusk: 1 }, gap: [0.6, 1.4], reps: [6, 12],
     // short robin-like phrases, alternating questions (rising) and answers (falling), all day long
     sing(N, t, a, p, state) {
@@ -174,6 +198,8 @@ export const SPECIES = [
   },
   {
     id: 'pewee', name: 'Eastern wood-pewee', phrase: 'pee-a-wee',
+    fact: 'A flycatcher: it darts out from a branch to snatch insects in midair, then returns to the same perch.',
+    url: 'https://www.allaboutbirds.org/guide/Eastern_Wood-Pewee',
     seasons: ['summer'], times: { dawn: 3, day: 2, dusk: 3 }, gap: [3, 6], reps: [3, 6],
     // a slow, plaintive slurred whistle, sometimes answered by a falling "pee-yeer"
     sing(N, t, a, p) {
@@ -184,6 +210,8 @@ export const SPECIES = [
   },
   {
     id: 'whiteThroat', name: 'White-throated sparrow', phrase: 'oh-sweet-canada-canada',
+    fact: 'It comes in two color forms, with white or tan head stripes, and it visits the Blue Ridge in fall and winter.',
+    url: 'https://www.allaboutbirds.org/guide/White-throated_Sparrow',
     seasons: ['fall', 'winter'], times: { dawn: 3, day: 2 }, gap: [5, 10], reps: [2, 4],
     // clear whistles: a lower note, a higher held note, then quick triplets
     sing(N, t, a, p) {
@@ -197,6 +225,8 @@ export const SPECIES = [
   },
   {
     id: 'winterWren', name: 'Winter wren', phrase: 'a long, bubbling cascade',
+    fact: 'A tiny bird with one of the longest, most complex songs of any North American bird for its size.',
+    url: 'https://www.allaboutbirds.org/guide/Winter_Wren',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { dawn: 1.5, day: 1 }, gap: [8, 15], reps: [1, 3],
     // a remarkably long tumble of rapid notes and trills, high on the mountains
     sing(N, t, a, p) {
@@ -211,6 +241,8 @@ export const SPECIES = [
   },
   {
     id: 'barredOwl', name: 'Barred owl', phrase: 'who cooks for you, who cooks for you-all',
+    fact: 'One of the most talkative owls, it sometimes calls in the daytime, and pairs may hoot together in a lively duet.',
+    url: 'https://www.allaboutbirds.org/guide/Barred_Owl',
     seasons: ['spring', 'summer', 'fall', 'winter'], times: { night: 4, dusk: 0.6 }, gap: [10, 22], reps: [1, 2],
     // deep rhythmic hoots; the last note drawn out and falling
     sing(N, t, a, p) {
@@ -223,6 +255,8 @@ export const SPECIES = [
   },
   {
     id: 'whipPoorWill', name: 'Eastern whip-poor-will', phrase: 'whip-poor-WILL',
+    fact: 'Far more often heard than seen: it rests on the forest floor by day, perfectly camouflaged in dead leaves.',
+    url: 'https://www.allaboutbirds.org/guide/Eastern_Whip-poor-will',
     seasons: ['spring', 'summer'], times: { night: 4, dusk: 1 }, gap: [6, 12], reps: [1, 2],
     // the namesake three-part call, repeated over and over
     sing(N, t, a, p) {

@@ -27,6 +27,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Optional analytics: set a repository variable PLAUSIBLE_DOMAIN (see README).
+          VITE_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
