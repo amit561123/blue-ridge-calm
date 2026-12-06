@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amit561123.github.io/blue-ridge-calm/sitemap.xml
