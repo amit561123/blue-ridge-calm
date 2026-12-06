@@ -6,7 +6,7 @@ Cabin rentals, tourism sites and blogs can show the site inside their own pages.
 
 ```html
 <iframe
-  src="https://amit561123.github.io/blue-ridge-calm/#fall-embed"
+  src="https://amit561123.github.io/blue-ridge-calm/app/#fall-embed"
   title="Blue Ridge Calm: Blue Ridge Mountain views and birdsong"
   width="100%" height="420" style="border:0;border-radius:12px"
   allow="autoplay; fullscreen" loading="lazy"></iframe>
@@ -23,4 +23,4 @@ Visitors tap once to start the sound; browsers do not allow sound to start on it
 ## Clean mode (TVs, streams, screensavers)
 
 Add `-clean` instead of `-embed` for a version with no controls at all, for example
-`https://amit561123.github.io/blue-ridge-calm/#golden-hour-clean`. Press Esc or C to bring the controls back.
+`https://amit561123.github.io/blue-ridge-calm/app/#golden-hour-clean`. Press Esc or C to bring the controls back.

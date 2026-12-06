@@ -30,7 +30,7 @@ const TIMER_STEPS = [0, 15, 30, 60]; // sleep timer, minutes; 0 = off
 const SLEEP_FADE_MS = 30000;
 const FOCUS_MS = 25 * 60000, BREAK_MS = 5 * 60000;
 const LIVE_REFRESH_MS = 10 * 60000;
-const SITE = 'https://amit561123.github.io/blue-ridge-calm/';
+const SITE = 'https://amit561123.github.io/blue-ridge-calm/app/';
 const round = (z) => Math.round(z * 100) / 100;
 
 const FIRST_LINK = typeof location !== 'undefined' ? parseHash(location.hash) : { scene: null, preset: null, live: false, mode: null };
@@ -144,7 +144,7 @@ export default function App() {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: `${v.name} · ${v.place}`,
         artist: 'Blue Ridge Calm',
-        artwork: [{ src: './icon-192.png', sizes: '192x192', type: 'image/png' }, { src: './icon-512.png', sizes: '512x512', type: 'image/png' }],
+        artwork: [{ src: '../icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '../icon-512.png', sizes: '512x512', type: 'image/png' }],
       });
       navigator.mediaSession.playbackState = paused ? 'paused' : 'playing';
     } catch { /* not supported */ }

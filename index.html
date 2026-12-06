@@ -2,13 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Links shared before the app moved to /app/ (for example #fall or #mood-snowy-cabin) still open the app.
+      if (location.hash.length > 1) location.replace('app/' + location.hash);
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Blue Ridge Calm · Blue Ridge Mountain sounds for sleep and focus</title>
     <meta name="description" content="Relax, sleep or focus with calm, animated views of the Blue Ridge Mountains and the birdsong you'd hear there: spring, summer, fall color, winter snow and moonlit nights, with gentle rain and a sleep timer. Free, no sign-up." />
     <meta name="theme-color" content="#1b2a3b" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Blue Ridge" />
     <link rel="canonical" href="https://amit561123.github.io/blue-ridge-calm/" />
@@ -31,8 +35,9 @@
     <div id="root"></div>
     <noscript>
       <h1>Blue Ridge Calm</h1>
-      <p>Calm, animated views of the Blue Ridge Mountains with the birdsong you'd hear there, gentle rain and a sleep timer. Please turn on JavaScript to start the scene and sounds.</p>
+      <p>Calm, animated views of the Blue Ridge Mountains with the birdsong you'd hear there, gentle nature sounds, a sleep timer and a focus timer. Free, no sign-up, no ads.</p>
+      <p><a href="app/">Open Blue Ridge Calm</a></p>
     </noscript>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/landing/main.jsx"></script>
   </body>
 </html>

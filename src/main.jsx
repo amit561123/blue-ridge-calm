@@ -8,7 +8,7 @@ initAnalytics();
 
 // Offline support and "install as an app", on the public site only (not inside other frames).
 if ('serviceWorker' in navigator && window.top === window && /github\.io$|^localhost$/.test(location.hostname)) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register(new URL('../sw.js', location.href), { scope: '../' }).catch(() => {}));
 }
 
 createRoot(document.getElementById('root')).render(

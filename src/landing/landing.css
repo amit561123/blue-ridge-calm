@@ -1,0 +1,104 @@
+/* VOICE: hushed and unhurried, like a Parkway overlook at dusk.
+   IDEA: the page is a walk down the mountain: live sky at the top, the ridges, the birds, then home.
+   PICTURE: the app's own scenery engine, running live behind the hero; painted view cards below.
+   COLOUR and TYPE: deep ridge night blue, haze blue, one warm dawn accent; Nunito Sans light and semibold.
+   LAYOUT: full-bleed hero, then bands that end in one painted closing scene. */
+:root { color-scheme: dark; --bg: #0d1622; --band: #111d2c; --ink: #eef3f8; --dim: #a9b8c8; --line: rgba(255, 255, 255, .12); --accent: #f6c9a0; --link: #bfe0ff; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Nunito Sans", system-ui, sans-serif; overflow-x: clip; }
+a { color: var(--link); }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); font-weight: 600; }
+h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+code { font-size: .92em; background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+svg:not(.art) { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.band { padding: clamp(56px, 8vw, 104px) max(5vw, 18px); }
+.sub { margin: 0 0 28px; max-width: 62ch; color: var(--dim); font-size: 18px; }
+.fine { color: var(--dim); font-size: 14.5px; max-width: 62ch; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.btn.primary { background: var(--accent); color: #1a1410; }
+.btn.primary:hover { background: #ffd8b3; }
+.btn.ghost { color: var(--ink); border: 1px solid rgba(255, 255, 255, .45); background: rgba(10, 18, 28, .25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* hero */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 22, .45) 0%, rgba(8, 14, 22, .05) 30%, rgba(8, 14, 22, .1) 60%, var(--bg) 100%), linear-gradient(90deg, rgba(8, 14, 22, .55), rgba(8, 14, 22, 0) 65%); }
+.top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 20px max(5vw, 18px); }
+.brand { font-weight: 600; font-size: 18px; letter-spacing: .01em; }
+.top-link { color: var(--ink); font-weight: 600; text-decoration: none; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(10, 18, 28, .25); }
+.hero-copy { position: relative; align-self: center; padding: 0 max(5vw, 18px); max-width: 780px; }
+.hero h1 { margin: 0 0 18px; font-size: clamp(38px, 6.2vw, 72px); font-weight: 300; letter-spacing: -.01em; line-height: 1.04; text-shadow: 0 2px 30px rgba(0, 0, 0, .3); }
+.lead { margin: 0 0 30px; font-size: clamp(18px, 2vw, 21px); max-width: 52ch; color: rgba(255, 255, 255, .9); text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.now-showing { position: relative; margin: 0; padding: 0 max(5vw, 18px) 28px; font-size: 14px; color: rgba(255, 255, 255, .78); }
+.now-showing span { color: var(--dim); margin-right: 6px; }
+
+/* views */
+.view-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; }
+.view-card { display: block; border-radius: 16px; overflow: hidden; background: var(--band); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform .25s, border-color .25s; }
+.view-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, .3); }
+.view-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.view-meta { display: grid; gap: 2px; padding: 12px 14px 14px; }
+.view-meta strong { font-size: 17px; }
+.view-meta > span { color: var(--dim); font-size: 14.5px; }
+.chip { justify-self: start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 12.5px; color: var(--ink) !important; }
+
+/* birds and sounds */
+.sounds-band { background: var(--band); }
+.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }
+.bird-groups { display: grid; gap: 22px; }
+.bird-group h3 span { font-weight: 400; color: var(--dim); font-size: 14.5px; margin-left: 6px; }
+.bird-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 6px 22px; }
+.bird-group li { display: grid; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.bird-group a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.bird-group a:hover { color: var(--link); }
+.phrase { color: var(--dim); font-style: italic; font-size: 14.5px; }
+.sound-list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.sound-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.sound-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(246, 201, 160, .14); color: var(--accent); flex: none; }
+.moods-title { margin-top: 8px; }
+.moods { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.moods a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; }
+.moods a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* features */
+.feature-grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px 40px; }
+.feature-grid p { margin: 0; color: var(--dim); }
+.feature-grid h3 a { color: var(--ink); }
+.feat-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 12px; border-radius: 12px; background: rgba(191, 224, 255, .1); color: var(--link); }
+
+/* embed */
+.embed-band { background: var(--band); }
+.code-box { position: relative; align-self: start; border-radius: 16px; background: #0a121c; border: 1px solid var(--line); }
+.code-box pre { margin: 0; padding: 52px 20px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; color: #d7e4f2; }
+.code-box pre code { background: none; padding: 0; overflow-wrap: normal; }
+.copy-btn { position: absolute; top: 10px; right: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--accent); color: #1a1410; font: 600 14px "Nunito Sans", sans-serif; cursor: pointer; }
+.text-link { font-weight: 600; }
+
+/* closing */
+.closing-band { position: relative; padding: 0; min-height: 440px; display: grid; place-items: center; overflow: hidden; }
+.closing-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.closing-copy { position: relative; text-align: center; padding: 64px 18px; }
+.closing-copy p { margin: 0 0 22px; color: rgba(255, 255, 255, .88); }
+.closing-copy h2 { text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+
+.foot { padding: 28px max(5vw, 18px); border-top: 1px solid var(--line); font-size: 14.5px; color: var(--dim); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.foot-links a { color: var(--dim); }
+
+@media (max-width: 860px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .sub { font-size: 16.5px; }
+  .btn { width: 100%; justify-content: center; }
+  .hero-copy { align-self: end; padding-bottom: 12px; }
+}
