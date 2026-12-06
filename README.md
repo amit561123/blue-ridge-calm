@@ -4,7 +4,7 @@
 
 A calm, full-screen React site of the Blue Ridge Mountains, with the birds that sing there and gentle nature sounds, for sleep, focus and rest.
 
-- **15 views**, each inspired by a real place (Grandfather Mountain, Linn Cove Viaduct, Mount Mitchell and more), across the seasons and times of day, including three **forest trail walks** (summer, fall and snowy) where the camera walks slowly along a winding trail.
+- **12 views**, each inspired by a real place (Grandfather Mountain, Linn Cove Viaduct, Mount Mitchell and more), across the seasons and times of day.
 - **17 Blue Ridge bird species**, each with its own song, chosen by the view's season and time of day. Tap the bird's name for a short card and a link to its real song.
 - **7 sound layers**: birds, rain, creek, wind, night insects, distant thunder (with lightning on screen) and a campfire, each with gentle variation so long sessions never sound like a loop.
 - **Live Blue Ridge**: the view follows the real time, season and weather near Asheville (weather from Open-Meteo).
@@ -40,7 +40,6 @@ src/
     About.jsx, Icons.jsx
   engine/
     scenery.js               canvas scenery: the views (SCENES), fog, leaves, snow, lightning, zoom, 30 fps cap
-    trail.js                 forest trail walks: painted tree and shrub sprites in a simple 3D world
     soundscape.js            Web Audio synthesis of every layer, optional recordings, lock-screen output
     birds.js                 Blue Ridge species: songs, seasons, times of day, facts, links
   lib/
